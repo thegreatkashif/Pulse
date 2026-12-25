@@ -69,7 +69,7 @@ cd frontend
 ./run.sh
 ```
 
-Both frontend scripts start Vite bound to `0.0.0.0`, so the dashboard is reachable from other devices on your network (e.g. `http://<your-machine-ip>:5173`), not just `localhost` — useful for a classroom setting where students view from their own devices.
+Both frontend scripts start Vite bound to `0.0.0.0`, so the dashboard is reachable from other devices on your network (e.g. `http://<your-machine-ip>:5173`), not just `localhost` — useful on an explicitly trusted, access-controlled local network. Pulse does not provide built-in authentication and can expose captured network metadata and settings to anyone who reaches the dashboard or backend. Do not expose either service directly to the public internet or an untrusted network.
 
 Backend runs on port **8001** by default in all setups (native and Docker), to keep things consistent.
 
@@ -88,18 +88,20 @@ docker compose up --build
 
 ### Configuration
 
-Copy `.env.example` to `.env` if you need to override defaults:
-BACKEND_HOST=host.docker.internal # works out of the box on Windows/macOS Docker Desktop
+From the repository root, copy `.env.example` to `.env` if the frontend
+needs to reach a different backend address:
+
+```sh
+BACKEND_HOST=host.docker.internal
 BACKEND_PORT=8001
-
-
-On Linux, `host.docker.internal` requires the `extra_hosts: host-gateway` mapping (already configured in `docker-compose.yml`) and your host firewall to allow traffic from Docker's private IP ranges. If you use `ufw`:
-
-```bash
-sudo ufw allow from 172.16.0.0/12
 ```
 
-(This covers Docker's default private address space so a Compose rebuild that assigns a new bridge subnet doesn't silently break connectivity again.)
+These values configure the frontend's upstream connection, not the backend
+listener itself. On Linux, `host.docker.internal` requires the
+`extra_hosts: host-gateway` mapping (already configured in Compose).
+Limit any necessary firewall exception to the actual trusted container source
+and backend port rather than opening an entire private address range.
+Do not publish the unauthenticated services to public networks.
 
 If you run other Docker services on your host, edit the `ports:` section of `docker-compose.yml` to avoid conflicts.
 
