@@ -29,7 +29,7 @@ Every number in Pulse is either real, live data, or clearly labeled as unavailab
 ## Requirements
 
 **Common to all platforms:**
-- Python 3.13+ and [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
+- Python 3.14+ and [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
 - Node.js 20+ and npm
 
 **Windows (native capture):**
@@ -166,4 +166,4 @@ cd backend
 uv run pytest -v
 ```
 
-Tests cover topology classification logic, security detector thresholds, and API endpoints — all using an isolated temporary database, no admin privileges required.
+Tests cover topology classification logic, security detector thresholds, and API endpoints using an isolated temporary database. The API tests import Scapy and require the operating system to allow its network-interface enumeration; restricted sandboxes may fail during collection.
