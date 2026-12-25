@@ -30,7 +30,7 @@ Every number in Pulse is either real, live data, or clearly labeled as unavailab
 
 **Common to all platforms:**
 - Python 3.14+ and [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
-- Node.js 20+ and npm
+- Node.js 20.19+ (20.x), 22.13+ (22.x), or 24+ and npm; use a supported release
 
 **Windows (native capture):**
 - [Npcap](https://npcap.com) installed with "WinPcap API-compatible mode" checked
@@ -165,5 +165,7 @@ Pulse/
 cd backend
 uv run pytest -v
 ```
+
+Run the frontend development proxy regression with `cd frontend && npm ci && npm test`.
 
 Tests cover topology classification logic, security detector thresholds, and API endpoints using an isolated temporary database. The API tests import Scapy and require the operating system to allow its network-interface enumeration; restricted sandboxes may fail during collection.
