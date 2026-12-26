@@ -170,4 +170,8 @@ uv run pytest -v
 
 Run the frontend development proxy regression with `cd frontend && npm ci && npm test`.
 
+GitHub Actions runs the synthetic topology/security tests, backend wheel build,
+and frontend proxy regression and production build. It does not start packet
+capture, run the full API suite, or test live network interfaces.
+
 Tests cover topology classification logic, security detector thresholds, and API endpoints using an isolated temporary database. The API tests import Scapy and require the operating system to allow its network-interface enumeration; restricted sandboxes may fail during collection.
