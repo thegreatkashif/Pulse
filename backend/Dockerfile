@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.14-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpcap-dev \
@@ -6,8 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-COPY README.md ./README.md
-COPY backend/pyproject.toml backend/uv.lock ./backend/
+COPY backend/README.md backend/pyproject.toml backend/uv.lock ./backend/
 COPY backend/pulse ./backend/pulse
 
 WORKDIR /app/backend
