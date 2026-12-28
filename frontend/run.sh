@@ -8,4 +8,4 @@ if [ ! -d "node_modules" ]; then
     npm install
 fi
 
-npm run dev -- --host
+npm run dev -- --host 127.0.0.1

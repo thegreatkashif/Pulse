@@ -27,4 +27,4 @@ if [ -z "$UV_BIN" ]; then
     exit 1
 fi
 
-"$UV_BIN" run uvicorn pulse.main:app --host 0.0.0.0 --port 8001 --reload
+"$UV_BIN" run uvicorn pulse.main:app --host 127.0.0.1 --port 8001 --reload
