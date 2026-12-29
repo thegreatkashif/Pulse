@@ -5,4 +5,4 @@ if (-not (Test-Path node_modules)) {
     npm install
 }
 
-npm run dev -- --host
+npm run dev -- --host 127.0.0.1

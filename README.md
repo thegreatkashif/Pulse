@@ -69,7 +69,7 @@ cd frontend
 ./run.sh
 ```
 
-Both frontend scripts start Vite bound to `0.0.0.0`, so the dashboard is reachable from other devices on your network (e.g. `http://<your-machine-ip>:5173`), not just `localhost` — useful on an explicitly trusted, access-controlled local network. Pulse does not provide built-in authentication and can expose captured network metadata and settings to anyone who reaches the dashboard or backend. Do not expose either service directly to the public internet or an untrusted network.
+Both native launchers bind to loopback (`127.0.0.1`) by default. Open the dashboard at `http://127.0.0.1:5173` on the same machine; its HTTP and WebSocket proxy connects to the local backend. Pulse does not provide built-in authentication, so remote access requires a separately configured, authenticated reverse proxy on an explicitly trusted, access-controlled network. Never expose the unauthenticated dashboard or API directly. Docker networking is separate from these native defaults.
 
 Backend runs on port **8001** by default in all setups (native and Docker), to keep things consistent.
 
