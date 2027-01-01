@@ -81,10 +81,23 @@ def _get_temperature_info() -> TemperatureInfo:
     )
 
 
+def _get_cpu_frequency() -> float | None:
+    # CPU frequency is optional hardware telemetry. Restricted environments or
+    # unsupported platforms can fail to read it; do not fail the whole report.
+    try:
+        frequency = psutil.cpu_freq()
+    except (OSError, NotImplementedError, psutil.Error):
+        return None
+    current = frequency.current if frequency is not None else None
+    if current is None or not math.isfinite(current) or current <= 0:
+        return None
+    return current
+
+
 def get_system_info() -> SystemInfo:
     memory = psutil.virtual_memory()
 
-    cpu_freq = psutil.cpu_freq()
+    cpu_freq = _get_cpu_frequency()
 
     boot_time = psutil.boot_time()
 
@@ -97,7 +110,7 @@ def get_system_info() -> SystemInfo:
             model=platform.processor(),
             physical_cores=psutil.cpu_count(logical=False) or 0,
             logical_cores=psutil.cpu_count(logical=True) or 0,
-            frequency_mhz=cpu_freq.current if cpu_freq else None,
+            frequency_mhz=cpu_freq,
         ),
         memory=MemoryInfo(
             total_bytes=memory.total,
