@@ -1,4 +1,5 @@
 from datetime import datetime
+import math
 import platform
 import socket
 import time
@@ -59,10 +60,12 @@ def _get_temperature_info() -> TemperatureInfo:
             note="No temperature sensors were found on this system.",
         )
 
-    # Grab the first available sensor reading as a representative value
+    # Skip unavailable or non-finite sensor values, which cannot be
+    # represented in strict JSON and would break the live browser feed.
     for label, entries in readings.items():
-        if entries:
-            entry = entries[0]
+        for entry in entries:
+            if entry.current is None or not math.isfinite(entry.current):
+                continue
             return TemperatureInfo(
                 available=True,
                 celsius=entry.current,
@@ -74,7 +77,7 @@ def _get_temperature_info() -> TemperatureInfo:
         available=False,
         celsius=None,
         label=None,
-        note="Temperature sensors reported no readings.",
+        note="Temperature sensors reported no valid readings.",
     )
 
 
