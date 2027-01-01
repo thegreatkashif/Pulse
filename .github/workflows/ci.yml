@@ -30,7 +30,7 @@ jobs:
       # Importing the capture-backed API can enumerate host interfaces.
       # Run only synthetic fixture-based tests here; never start capture.
       - name: Test offline logic
-        run: uv run --frozen --offline pytest -q tests/test_topology_service.py tests/test_security_detector.py tests/test_system_temperature.py
+        run: uv run --frozen --offline pytest -q tests/test_topology_service.py tests/test_security_detector.py tests/test_system_temperature.py tests/test_system_frequency.py
       - name: Build backend wheel
         run: uv build --wheel
 
