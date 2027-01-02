@@ -1,7 +1,8 @@
 import asyncio
 from contextlib import asynccontextmanager
+from typing import Annotated
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 
 from pulse.api.router import api_router
 from pulse.capture.dns_router import router as dns_router
@@ -83,5 +84,5 @@ async def root():
 
 
 @app.get("/api/security/alerts", tags=["Security"])
-async def security_alerts(limit: int = 100):
+async def security_alerts(limit: Annotated[int, Query(ge=0, le=1000)] = 100):
     return get_recent_alerts(limit)
